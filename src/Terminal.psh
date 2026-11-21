@@ -5,3 +5,6 @@ dotnet aspnet-codegenerator --project .\src\LeaveManager.Web\LeaveManager.Web.cs
                         --relativeFolderPath Controllers 
                         --useDefaultLayout 
                         --referenceScriptLibraries -async -actions
+
+
+                        dotnet aspnet-codegenerator identity -p .\src\LeaveManager.Web\

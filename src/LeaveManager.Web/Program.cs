@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using LeaveManager.Web.Data;
 using System.Reflection;
 using LeaveManager.Web.Services;
+using LeaveManager.Web.Areas.Identity.Data;
 
 namespace LeaveManager.Web;
 
@@ -22,8 +23,10 @@ public class Program
                 
         builder.Services.AddAutoMapper(typeof(Program).Assembly);
 
-        builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
+        builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = true)
+            .AddRoles<IdentityRole>()
             .AddEntityFrameworkStores<ApplicationDbContext>();
+            
         builder.Services.AddControllersWithViews();
 
         var app = builder.Build();
